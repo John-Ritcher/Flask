@@ -147,6 +147,8 @@ def format_time(comments):
 
     for comment in comments:
         utc_time = dt.datetime.fromisoformat(comment[3]).replace(tzinfo=UTC)
+        if session.get('timezone') is None:
+            session['timezone'] = 'UTC'
         local_time = utc_time.astimezone(ZoneInfo(session['timezone']))
 
         now = dt.datetime.now(ZoneInfo(session['timezone']))

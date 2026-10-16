@@ -1,0 +1,25 @@
+<form method="POST">
+    <input type="hidden" name="action" value="comment">
+    <label for="comment">Comment:</label>
+    <br>
+    <textarea name="comment"
+              required rows="3"
+              cols="33"
+              id="comment"
+    ></textarea>
+    <button type="submit">Submit</button>
+</form>
+{% for comment in comments %}
+    <article class="comment">
+        <img class="comment_avatar" src="{{ url_for('static', filename='uploads/' + comment['avatar']) }}" alt="Avatar">
+        <div class="comment-body">
+            <div class="comment-name">
+                <span style="color: red">{{ comment['name'] }}</span>
+                <span class="comment-time">{{ comment['time'] }}</span>
+            </div>
+            <div class="comment-content">
+                <span>{{ comment['content'] }}</span>
+            </div>
+        </div>
+    </article>
+{% endfor %}

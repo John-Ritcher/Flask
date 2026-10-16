@@ -4,6 +4,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width">
     <title>My app title</title>
+    <!--<link rel="stylesheet" href="https://stackpath.bootstrapcdn.com/bootstrap/4.4.1/css/bootstrap.min.css">-->
     <link href="../static/style.css" rel="stylesheet">
     <link rel="icon" href="../tudo_que_aprendi/static/images/MASKA0.png" type="image/x-icon">
     <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -12,13 +13,14 @@
 </head>
 <body>
     <div class="box">
+        {% include "navbar.html" %}
         <h1>Theories and the Extended Universe</h1>
-        <h2>Predator: Full lore</h2>
+        <h2 class="subtitle">Predator: Full lore</h2>
         <hr>
         <p>We learn fundamental lore of the Predator in the second film <strong>Predator 2</strong>, by the second film we
             already gathered most info of the Predator species and the individuals we see in the film.
         </p>
-        <h3>Predator Species: Culture</h3>
+        <h3 class="subtitle">Predator Species: Culture</h3>
         <hr>
         <div>
             <p>By the first film we see that the Predator although having superior weaponry compared with the team of <em>Dutch</em>
@@ -268,6 +270,7 @@
                 for help to lure the others in his trap although unsuccessful.
             </p>
         </div>
+        {% include "comments.html" %}
     </div>
     <script src="../static/progam.js"></script>
     <!--<div class="explore-navigation"v>

@@ -4,7 +4,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width">
     <title>AVP Center of Information</title>
-    <link rel="stylesheet" href="https://stackpath.bootstrapcdn.com/bootstrap/4.4.1/css/bootstrap.min.css">
+    <!--<link rel="stylesheet" href="https://stackpath.bootstrapcdn.com/bootstrap/4.4.1/css/bootstrap.min.css">-->
     <link href="../static/style.css" rel="stylesheet">
     <link rel="icon" href="../tudo_que_aprendi/static/images/MASKA0.png" type="image/x-icon">
     <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -40,7 +40,7 @@
                 </form>
             </dialog>
         </nav>-->
-        <nav class="navbar navbar-expand-lg navbar-dark bg-dark">
+        <!--<nav class="navbar navbar-expand-lg navbar-dark bg-dark">
             <button
             class="navbar-toggler"
             type="button"
@@ -50,9 +50,9 @@
             </button>
             <div class="collapse navbar-collapse" id="navbar">
                 <div class="navbar-nav">
-                    <!--<a class="nav-item nav-link" id="login" href="/login">Login</a>
+                    <a class="nav-item nav-link" id="login" href="/login">Login</a>
                     <a class="nav-item nav-link" id="" href="/logout">Sign up</a>
-                    <a class="nav-item nav-link" id="logout" href="/logout">Logout</a>-->
+                    <a class="nav-item nav-link" id="logout" href="/logout">Logout</a>
                     <a class="nav-item nav-link" id="home" href="/">Home</a>
                     <button class="nav-item nav-link" id="signUp" popovertarget="signup-dialog">Sign up</button>
                     <dialog id="signup-dialog" popover>
@@ -119,7 +119,8 @@
                     {% endif %}
                 {% endwith %}
             </div>
-        </nav>
+        </nav>-->
+        {% include "navbar.html" %}
         <h1 class="line">Introduction</h1>
         <hr>
         <p>First, this is a collection of information of the AVP Franchise, in this website I'll explain the theories and stories of AVP
@@ -260,31 +261,7 @@
                 </tr>
             </tbody>
         </table>-->
-        <form method="POST">
-            <input type="hidden" name="action" value="comment">
-            <label for="comment">Comment:</label>
-            <br>
-            <textarea name="comment"
-                      required rows="3"
-                      cols="33"
-                      id="comment"
-            ></textarea>
-            <button type="submit">Submit</button>
-        </form>
-        {% for comment in comments %}
-            <article class="comment">
-                <img class="comment_avatar" src="{{ url_for('static', filename='uploads/' + comment['avatar']) }}" alt="Avatar">
-                <div class="comment-body">
-                    <div class="comment-name">
-                        <span style="color: red">{{ comment['name'] }}</span>
-                        <span class="comment-time">{{ comment['time'] }}</span>
-                    </div>
-                    <div class="comment-content">
-                        <span>{{ comment['content'] }}</span>
-                    </div>
-                </div>
-            </article>
-        {% endfor %}
+        {% include "comments.html" %}
         <script src="../static/progam.js"></script>
     </div>
      <!--<script>
