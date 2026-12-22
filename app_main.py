@@ -10,6 +10,8 @@ import datetime as dt
 import click
 from werkzeug.security import generate_password_hash, check_password_hash
 from werkzeug.utils import secure_filename
+#from email_validator import validate_email, EmailNotValidError
+import re
 
 UPLOAD_FOLDER = './static/uploads'
 ALLOWED_EXTENSIONS = {'png', 'jpg', 'jpeg', 'gif', 'webp'}
@@ -28,7 +30,8 @@ def create_table():
         id INTEGER PRIMARY KEY AUTOINCREMENT,
         name TEXT UNIQUE NOT NULL,
         password TEXT NOT NULL,
-        avatar TEXT NOT NULL DEFAULT 'default_pfp.jpg'
+        avatar TEXT NOT NULL DEFAULT 'default_pfp.jpg',
+        email TEXT UNIQUE NOT NULL
         );
         """)
         cursor.execute("""
@@ -40,12 +43,25 @@ def create_table():
         );
         """)
 
+def validate_email(email):
+    if not isinstance(email, str):
+        return False
+
+    email = email.strip()
+
+    if not email or len(email) > 254:
+        return False
+
+    pattern = r"^[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\.[A-Z|a-z]{2,}$"
+
+    return bool(re.fullmatch(pattern, email))
+
 # @app.route('/signup', methods=['POST'])
-def insert_user(user, password):
+def insert_user(user, password, email):
     with sqlite3.connect('mydatabase.db') as connection:
         #create a cursor object
         cursor = connection.cursor()
-        user_data = (user, password)
+        user_data = (user, password, email)
 
         # Execute the SQL command
       #  cursor.execute(insert_query, student_data)
@@ -56,8 +72,8 @@ def insert_user(user, password):
             flash('Username already exists', 'error')
         else:
             cursor.execute("""
-            INSERT INTO Users (name, password) 
-            VALUES (?, ?)
+            INSERT INTO Users (name, password, email) 
+            VALUES (?, ?, ?)
             """, user_data)
             user_login = cursor.execute("SELECT * FROM Users WHERE name = ?", (user,)).fetchone()
             session['user_id'] = user_login[0]
@@ -209,13 +225,19 @@ def root():
         if action == 'signup':
             username = request.form.get('username', '').strip()
             password = request.form.get('password', '').strip()
+            email = request.form.get('email', '').strip()
             if len(username) < 2:
                 flash('Username must be at least 2 characters', 'error')
             elif len(password) < 8:
                 flash('Password must be at least 8 characters', 'error')
             else:
-                password_hash = generate_password_hash(password)
-                insert_user(username, password_hash)
+                if not email:
+                    flash('Email is required', 'error')
+                elif not validate_email(email):
+                    flash("Email is not valid", "error")
+                else:
+                    password_hash = generate_password_hash(password)
+                    insert_user(username, password_hash, email)
         elif action == 'login':
             username = request.form.get('username', '').strip()
             password = request.form.get('password', '').strip()
